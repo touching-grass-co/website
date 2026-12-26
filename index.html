@@ -62,7 +62,34 @@
     <input type="email" name="email" id="email" autocomplete="email" required><br>
     <div hidden><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
     <button>Get updates</button>
+    <p role="status"></p>
   </form>
+
+  <script>
+    const form = document.querySelector("form");
+    const button = form.querySelector("button");
+    const message = form.querySelector("[role=status]");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      message.textContent = "";
+      try {
+        const response = await fetch(form.action, { method: "POST", body: new FormData(form) });
+        if (response.ok) {
+          message.textContent = "You’re on the list.";
+          form.reset();
+        } else if (response.status === 400) {
+          message.textContent = "That email doesn’t look right.";
+        } else {
+          message.textContent = "Something broke on our end. Please try again later.";
+        }
+      } catch {
+        message.textContent = "Something broke on our end. Please try again later.";
+      }
+      button.disabled = false;
+    });
+  </script>
 </main>
 </body>
 </html>

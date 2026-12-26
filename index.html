@@ -29,6 +29,9 @@
     margin: 0 0 2.6rem;
   }
   p { margin: 0 0 1.3rem; }
+  form { margin-top: 2.6rem; }
+  input, button { font-size: inherit; }
+  button { margin-top: 0.4rem; }
 </style>
 </head>
 <body>
@@ -53,6 +56,13 @@
   <p>That’s the standard we’re holding ourselves to.</p>
   <p>So, to sum it up: Yes, we’re starting from scratch. Yes, we’ll probably measure twice and still cut it wrong. No, neither of us can grow a beard.</p>
   <p>It’s going to be one hell of a journey. We hope you’ll follow along.</p>
+
+  <form action="https://touching-grass-signup.willstenzel.workers.dev" method="post">
+    <label for="email">Email</label><br>
+    <input type="email" name="email" id="email" autocomplete="email" required><br>
+    <div hidden><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+    <button>Get updates</button>
+  </form>
 </main>
 </body>
 </html>
